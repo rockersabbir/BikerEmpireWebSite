@@ -31,7 +31,7 @@ const API_BASE = "http://localhost:60411";
 // Categories
 // =====================
 export const fetchCategories = async () => {
-  const res = await fetch(`${API_BASE}/Product/GetAllCategoriesApi`);
+  const res = await fetch(`${API_BASE}/webSiteOrder/GetAllCategoriesApi`);
   if (!res.ok) throw new Error("Failed to fetch categories");
   return res.json();
 };
@@ -41,8 +41,8 @@ export const fetchCategories = async () => {
 // =====================
 export const fetchProducts = async (categoryId) => {
   const url = categoryId
-    ? `${API_BASE}/Product/GetAllProductsApi?categoryId=${categoryId}`
-    : `${API_BASE}/Product/GetAllProductsApi`;
+    ? `${API_BASE}/webSiteOrder/GetAllProductsApi?categoryId=${categoryId}`
+    : `${API_BASE}/webSiteOrder/GetAllProductsApi`;
 
   const res = await fetch(url);
   if (!res.ok) throw new Error("Failed to fetch products");
@@ -54,7 +54,7 @@ export const fetchProducts = async (categoryId) => {
 // =====================
 export const fetchProductById = async (id) => {
   const res = await fetch(
-    `${API_BASE}/Product/GetProductByIdApi?id=${id}`
+    `${API_BASE}/webSiteOrder/GetProductByIdApi?id=${id}`
   );
 
   if (!res.ok) throw new Error("Failed to fetch product details");
@@ -62,7 +62,7 @@ export const fetchProductById = async (id) => {
 };
 
 export const placeOrder = async (payload) => {
-  const res = await fetch(`${API_BASE}/Product/PlaceOrder`, {
+  const res = await fetch(`${API_BASE}/webSiteOrder/PlaceOrder`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
