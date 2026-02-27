@@ -25,7 +25,7 @@
 // }
 
 
-const API_BASE = "http://localhost:60411";
+const API_BASE = "https://be.codecreation.site";
 
 // =====================
 // Categories
